@@ -2,6 +2,7 @@ package com.sco.mental.ai.service;
 
 
 import com.sco.mental.ai.dto.AIRequest;
+import com.sco.mental.ai.dto.AIResponse;
 import com.sco.mental.ai.entity.AIConversation;
 import com.sco.mental.ai.repository.AIConversationRepository;
 import com.sco.mental.assessment.entity.AssessmentSummary;
@@ -41,8 +42,9 @@ private final AssessmentRepository assessmentRepository;
 
 
 
-public String generateExplanation(Long userId){
+public AIResponse generateExplanation(Long userId){
 	String response = null;
+	AIResponse airesponse = new AIResponse();
 	try {
 System.out.println("inside AI Generated explanation -1");
 //Getting inputs from db and forming request
@@ -69,10 +71,16 @@ assessmentRepository.updateAssessmentAIId(userId,"PSS10",request.pss10Id(),aiId)
 assessmentRepository.updateAssessmentAIId(userId,"WHO5",request.who5Id(),aiId);
 
 	}catch(Exception e) {
+		airesponse.setUserId(String.valueOf(userId));
+		airesponse.setStatus("400");
+		airesponse.setAiSuggestion(null);
 		e.printStackTrace();
 	}
 
-return response;
+		airesponse.setUserId(String.valueOf(userId));
+	airesponse.setStatus("200");
+	airesponse.setAiSuggestion(response);
+return airesponse;
 
 }
 
