@@ -2,6 +2,7 @@ package com.sco.mental.ai.controller;
 
 
 import com.sco.mental.ai.dto.AIRequest;
+import com.sco.mental.ai.dto.AIResponse;
 
 /***
  * 
@@ -55,7 +56,7 @@ private final AIWellnessService service;
  */
 
 	@PostMapping("/user/{userId}")
-	public String explain(@PathVariable Long userId){
+	public AIResponse explain(@PathVariable Long userId){
 		System.out.println("inside AI Generated explanation -1 >>> explain");
 		return service.generateExplanation(userId);
 	}
