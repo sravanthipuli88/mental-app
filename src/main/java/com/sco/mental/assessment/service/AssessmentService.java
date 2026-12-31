@@ -31,7 +31,7 @@ private final AssessmentRepository assessmentRepository;
 
 
 private final AssessmentQuestionRepository questionRepository;
-
+private final AssessmentAnswerRepository assessmentAnswerRepository;
 
 
 private final List<AssessmentScoringService> scoringServices;
@@ -71,6 +71,8 @@ public AssessmentResponse submit( User user, AssessmentRequest request){
 	Assessment assessment = Assessment.builder().user(user).type(request.type()).score(result.score()).severity(result.severity())
         .interpretation(result.interpretation()).build();
 	Assessment saved = assessmentRepository.save(assessment);
+	//saving the answers
+	saveAssessmentAnswers( request.answers(),saved);
 	
 	return new AssessmentResponse( saved.getId(),saved.getType(),saved.getScore(),saved.getSeverity(),saved.getUser().getId(), saved.getUser().getUsername(), saved.getInterpretation(),saved.getCreatedAt());
 }
@@ -185,5 +187,21 @@ private AssessmentResponse toResponse(Assessment assessment) {
     );
 }
 
+	//saving all questions and answers
+private void saveAssessmentAnswers(Map<Integer, Integer> answers,Assessment assessment) {
+
+	List<AssessmentAnswer> assessmentAnswers =
+	        answers.entrySet()
+	                .stream()
+	                .map(entry -> AssessmentAnswer.builder()
+	                        .assessment(assessment)
+	                        .questionNumber(entry.getKey())
+	                        .answer(entry.getValue())
+	                        .build())
+	                .toList();
+
+
+    assessmentAnswerRepository.saveAll(assessmentAnswers);
+}
 
 }
