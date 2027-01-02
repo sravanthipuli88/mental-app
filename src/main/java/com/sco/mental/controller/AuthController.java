@@ -6,6 +6,7 @@ import com.sco.mental.dto.RegisterRequest;
 import com.sco.mental.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -25,5 +26,14 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
         return authService.login(req);
+    }
+     @DeleteMapping("/{userId}")
+    public ResponseEntity<String> deleteUser(
+            @PathVariable Long userId) {
+
+    	authService.deleteUserById(userId);
+
+        return ResponseEntity.ok(
+                "User deleted successfully. User ID: " + userId);
     }
 }
