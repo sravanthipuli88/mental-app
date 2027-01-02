@@ -9,6 +9,8 @@ import com.sco.mental.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 public class AuthService {
 
@@ -70,5 +72,15 @@ public class AuthService {
                 user.getGender(),
                 user.getAgeBucket()
         );
+    }
+
+	    public void deleteUserById(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new EntityNotFoundException(
+                                "User not found with ID: " + userId));
+
+        userRepository.delete(user);
     }
 }
